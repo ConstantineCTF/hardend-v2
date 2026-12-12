@@ -3,6 +3,8 @@ package tests
 import (
 	checks "github.com/ConstantineCTF/hardend/pkg/checks"
 	"testing"
+
+	checks "github.com/ConstantineCTF/hardend/pkg/checks"
 )
 
 // TestTypesBasic tests basic type functionality
