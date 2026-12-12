@@ -1,4 +1,3 @@
-```markdown name=README.md
 # HARDEND - Linux Security Hardening Assessment Tool
 
 **Author:** Constantine
@@ -101,8 +100,8 @@ hardend/
 ### Quick Installation
 ```bash
 # Clone repository
-git clone https://github.com/ConstantineCTF/hardend.git  # Replace with your repo URL
-cd hardend
+git clone https://github.com/ConstantineCTF/hardend-v2.git
+cd hardend-v2/
 
 # Run installation script (builds the binary)
 chmod +x install.sh
@@ -324,4 +323,3 @@ If you discover a security vulnerability within HARDEND itself:
 *Automated hardening checks aligned with industry standards.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-```

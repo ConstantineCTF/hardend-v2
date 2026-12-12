@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARDEND - Professional Linux Security Hardening Tool</title>
+    <meta name="description" content="HARDEND - Professional Linux security hardening tool. CIS/NIST compliant security assessment built in Go.">
+    <meta name="keywords" content="linux security, hardening, assessment, go, security tool, cis benchmarks">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-bg-effects">
+            <div class="hero-bg-grid"></div>
+            <div class="hero-bg-glow"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">HARDEND</h1>
+                <p class="hero-subtitle">Professional Linux Security Hardening Assessment Tool</p>
+                <div class="hero-tags">
+                    <span>Built in Go</span>
+                    <span>Zero Dependencies</span>
+                    <span>Enterprise Ready</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#pricing" class="btn btn-primary">Get Started</a>
+                    <a href="https://github.com/ConstantineCTF/hardend-v2" class="btn btn-secondary">View on GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose HARDEND?</h2>
+                <p class="section-subtitle">Comprehensive security assessment for modern Linux environments</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-wrapper">🔒</div>
+                        <h3>Comprehensive Security</h3>
+                    </div>
+                    <p>Full kernel, services, SSH, and filesystem analysis with CIS/NIST compliance checking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-wrapper">🚀</div>
+                        <h3>Enterprise Ready</h3>
+                    </div>
+                    <p>Single binary with zero dependencies. Stealth mode for production environments.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-wrapper">⚡</div>
+                        <h3>Built in Go</h3>
+                    </div>
+                    <p>Fast execution with minimal footprint. Modular architecture for custom checks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Plan</h2>
+                <p class="section-subtitle">Select the license that fits your needs</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Community -->
+                <div class="pricing-card">
+                    <h3>Community</h3>
+                    <div class="price-tag">
+                        <span class="price">Free</span>
+                    </div>
+                    <ul>
+                        <li>Basic security checks</li>
+                        <li>CLI output only</li>
+                        <li>Personal use only</li>
+                        <li>GitHub support</li>
+                    </ul>
+                    <a href="https://github.com/ConstantineCTF/hardend-v2" class="btn btn-secondary">Download Free</a>
+                </div>
+
+                <!-- Personal -->
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3>Personal</h3>
+                    <div class="price-tag">
+                        <span class="price">$14.99</span>
+                        <span class="price-details">One-time payment</span>
+                    </div>
+                    <ul>
+                        <li>All security modules</li>
+                        <li>JSON & HTML reports</li>
+                        <li>Commercial use allowed</li>
+                        <li>Lifetime updates</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="https://buy.paddle.com/product/123456" class="btn btn-primary">Buy Now - $14.99</a>
+                </div>
+
+                <!-- Professional -->
+                <div class="pricing-card">
+                    <h3>Professional</h3>
+                    <div class="price-tag">
+                        <span class="price">$29</span>
+                        <span class="price-details">Per year</span>
+                    </div>
+                    <ul>
+                        <li>Everything in Personal</li>
+                        <li>Priority support</li>
+                        <li>Stealth mode</li>
+                        <li>Auto-updates</li>
+                        <li>Team usage (1 license)</li>
+                    </ul>
+                    <a href="https://buy.paddle.com/product/789012" class="btn btn-secondary">Subscribe - $29/year</a>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <div class="price-tag">
+                        <span class="price">$99</span>
+                        <span class="price-details">Per year</span>
+                    </div>
+                    <ul>
+                        <li>Everything in Professional</li>
+                        <li>Multiple team members</li>
+                        <li>Custom security checks</li>
+                        <li>API access</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <a href="mailto:constantine.ctf@proton.me" class="btn btn-secondary">Contact for Team</a>
+                </div>
+            </div>
+
+            <div class="license-info-box">
+                <h4>How Licensing Works</h4>
+                <p>After purchase, you'll receive a license key via email. Use it with:</p>
+                <div class="code-block">
+                    <span class="code-comment"># Set as environment variable</span><br>
+                    export HARDEND_LICENSE="your-license-key"<br><br>
+                    <span class="code-comment"># Or pass as argument</span><br>
+                    ./hardend --license-key "your-license-key"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH DETAILS -->
+    <section class="tech-details-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Details</h2>
+            </div>
+            <div class="tech-details-box">
+                <ul>
+                    <li>
+                        <span>Language</span>
+                        <span class="tag">Go 1.21+</span>
+                    </li>
+                    <li>
+                        <span>Requirements</span>
+                        <span class="tag">Linux, 32MB RAM minimum</span>
+                    </li>
+                    <li>
+                        <span>Community License</span>
+                        <span class="tag">MIT</span>
+                    </li>
+                    <li>
+                        <span>Paid License</span>
+                        <span class="tag">Commercial</span>
+                    </li>
+                    <li>
+                        <span>Source Code</span>
+                        <a href="https://github.com/ConstantineCTF/hardend-v2" class="tag">github.com/ConstantineCTF/hardend-v2</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>© 2024 HARDEND. All rights reserved.</p>
+                    <p><strong>Legal Business Name:</strong> Yasser Bella</p>
+                    <div class="footer-contact">
+                        <a href="mailto:constantine.ctf@proton.me">constantine.ctf@proton.me</a>
+                    </div>
+                </div>
+                <div class="footer-nav">
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="refund.html">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
