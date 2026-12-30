@@ -102,6 +102,10 @@ func (r *Results) AddFinding(finding *Finding) {
 		r.Summary.SkippedChecks++
 	}
 
+	// PASS, SKIP and INFO are not vulnerability counts.
+	if finding.Status != StatusFail && finding.Status != StatusWarn {
+		return
+	}
 	switch finding.Severity {
 	case SeverityCritical:
 		r.Summary.CriticalIssues++
@@ -130,4 +134,32 @@ func (r *Results) GetSummaryString() string {
 		r.Summary.TotalChecks, r.Summary.PassedChecks, r.Summary.FailedChecks,
 		r.Summary.CriticalIssues, r.Summary.HighIssues,
 	)
+}
+
+// GetThreatLevel summarizes observed failed/warning checks, not system security.
+func (r *Results) GetThreatLevel() string {
+	switch {
+	case r.Summary.CriticalIssues > 0:
+		return "CRITICAL"
+	case r.Summary.HighIssues > 0:
+		return "HIGH"
+	case r.Summary.MediumIssues > 0:
+		return "MEDIUM"
+	case r.Summary.LowIssues > 0:
+		return "LOW"
+	case r.Summary.PassedChecks+r.Summary.FailedChecks+r.Summary.WarningChecks == 0:
+		return "UNKNOWN"
+	default:
+		return "MINIMAL"
+	}
+}
+
+// GenerateSecurityScore is the unweighted pass percentage of evaluated checks.
+// Zero evaluated checks returns zero; GetThreatLevel remains UNKNOWN.
+func (r *Results) GenerateSecurityScore() float64 {
+	evaluated := r.Summary.PassedChecks + r.Summary.FailedChecks + r.Summary.WarningChecks
+	if evaluated == 0 {
+		return 0
+	}
+	return 100 * float64(r.Summary.PassedChecks) / float64(evaluated)
 }

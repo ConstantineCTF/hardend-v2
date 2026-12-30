@@ -3,7 +3,9 @@ package report
 import (
 	"encoding/json"
 	"fmt"
+	"html"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 	"time" // Added missing import
@@ -54,7 +56,7 @@ func (r *Reporter) Generate(results *checks.Results, outputFile string) error {
 
 	// Write to file or print to stdout
 	if outputFile != "" {
-		err = os.WriteFile(outputFile, []byte(output), 0644)
+		err = writePrivateOutput(outputFile, []byte(output))
 		if err != nil {
 			return fmt.Errorf("failed to write report to file %s: %w", outputFile, err)
 		}
@@ -130,19 +132,7 @@ func (r *Reporter) getExecutiveSummary(results *checks.Results) string {
 	var summary strings.Builder
 	summary.WriteString("--- EXECUTIVE SUMMARY ---\n")
 
-	// Determine overall threat level based on findings
-	threatLevel := "LOW" // Default
-	if results.Summary.CriticalIssues > 0 {
-		threatLevel = "CRITICAL"
-	} else if results.Summary.HighIssues > 0 {
-		threatLevel = "HIGH"
-	} else if results.Summary.MediumIssues > 0 {
-		threatLevel = "MEDIUM"
-	} else if results.Summary.TotalChecks == 0 {
-		threatLevel = "UNKNOWN" // No checks run or reported
-	} else if results.Summary.FailedChecks == 0 && results.Summary.WarningChecks == 0 {
-		threatLevel = "INFO" // Only info/pass findings
-	}
+	threatLevel := results.GetThreatLevel()
 
 	summary.WriteString(fmt.Sprintf("  Overall Assessed Threat Level: %s\n", threatLevel))
 	summary.WriteString(fmt.Sprintf("  Total Checks Executed: %d\n", results.Summary.TotalChecks))
@@ -338,6 +328,30 @@ func (r *Reporter) generateJSONReport(results *checks.Results) (string, error) {
 
 // generateHTMLReport creates a clean, professional HTML report
 func (r *Reporter) generateHTMLReport(results *checks.Results) string {
+	// Escape a copy at this manual-HTML boundary; retain raw JSON/table evidence.
+	safe := *results
+	safe.SystemInfo.Hostname = html.EscapeString(results.SystemInfo.Hostname)
+	safe.SystemInfo.OS = html.EscapeString(results.SystemInfo.OS)
+	safe.SystemInfo.Kernel = html.EscapeString(results.SystemInfo.Kernel)
+	safe.Duration = html.EscapeString(results.Duration)
+	safe.Findings = nil
+	for _, original := range results.Findings {
+		if original == nil {
+			continue
+		}
+		f := *original
+		f.Status = checks.CheckStatus(html.EscapeString(string(f.Status)))
+		f.Severity = checks.Severity(html.EscapeString(string(f.Severity)))
+		f.Category = html.EscapeString(f.Category)
+		f.Title = html.EscapeString(f.Title)
+		f.Description = html.EscapeString(f.Description)
+		f.Actual = html.EscapeString(f.Actual)
+		f.Expected = html.EscapeString(f.Expected)
+		f.Remediation = html.EscapeString(f.Remediation)
+		safe.Findings = append(safe.Findings, &f)
+	}
+	results = &safe
+
 	// Professional CSS - minimalist and clean
 	style := `
 <style>
@@ -384,7 +398,7 @@ func (r *Reporter) generateHTMLReport(results *checks.Results) string {
 	} else if results.Summary.MediumIssues > 0 {
 		threatLevel = "MEDIUM"
 		threatClass = "severity-MEDIUM"
-	} else if results.Summary.TotalChecks == 0 {
+	} else if results.Summary.PassedChecks+results.Summary.FailedChecks+results.Summary.WarningChecks == 0 {
 		threatLevel = "UNKNOWN"
 		threatClass = "severity-INFO"
 	} else if results.Summary.FailedChecks == 0 && results.Summary.WarningChecks == 0 {
@@ -399,6 +413,7 @@ func (r *Reporter) generateHTMLReport(results *checks.Results) string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
     <title>HARDEND Security Report - %s</title>
     %s
 </head>
@@ -492,7 +507,7 @@ func (r *Reporter) generateHTMLReport(results *checks.Results) string {
 			// Use HTML escaping for content to prevent XSS if data is unexpected
 			// (Go's html/template package does this automatically if used,
 			// but manual string building requires care)
-			// For simplicity here, assuming content is safe, but be aware.
+			// Values in this copy were escaped at the HTML boundary above.
 			body.WriteString(fmt.Sprintf(`
                     <tr>
                         <td class="status-%s">%s</td>
@@ -504,7 +519,7 @@ func (r *Reporter) generateHTMLReport(results *checks.Results) string {
                         <td><small>%s</small></td>
                     </tr>`,
 				f.Status, f.Status, f.Severity, f.Severity, f.Category,
-				f.Title, f.Description, // Basic HTML escaping might be needed here
+				f.Title, f.Description, // Already escaped at the HTML boundary.
 				f.Actual, f.Expected, f.Remediation))
 		}
 	}
@@ -554,4 +569,33 @@ func (r *Reporter) truncateString(s string, maxLen int) string {
 		return s[:maxLen-3] + "..."
 	}
 	return s[:maxLen] // Fallback if maxLen is tiny
+}
+
+// writePrivateOutput replaces a regular report atomically with owner-only bytes.
+func writePrivateOutput(name string, data []byte) error {
+	if info, err := os.Lstat(name); err == nil {
+		if !info.Mode().IsRegular() {
+			return fmt.Errorf("report target must be a regular file")
+		}
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	file, err := os.CreateTemp(filepath.Dir(name), ".hardend-report-*")
+	if err != nil {
+		return err
+	}
+	temporary := file.Name()
+	defer os.Remove(temporary)
+	if _, err = file.Write(data); err != nil {
+		file.Close()
+		return err
+	}
+	if err = file.Sync(); err != nil {
+		file.Close()
+		return err
+	}
+	if err = file.Close(); err != nil {
+		return err
+	}
+	return os.Rename(temporary, name)
 }
