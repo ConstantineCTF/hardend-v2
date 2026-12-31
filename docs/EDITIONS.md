@@ -14,6 +14,6 @@ Both editions perform local configuration auditing. This comparison is based on 
 | Commercial activation | None | One official installation, perpetual offline delivered-version use |
 | MIT rights | Preserved | Inherited rights preserved |
 
-Security and correctness fixes are not a paid upsell: escaping, file privacy and summary corrections are prepared for Community independently. No free reporting feature is removed. Pro does not claim exhaustive vulnerability detection or formal compliance. Native arm64 and the genuine production paid-buyer journey remain unverified; review the current commercial listing for fit and terms.
+Security and correctness fixes are not a paid upsell: escaping, file privacy and summary corrections are included in Community independently. No free reporting feature is removed. Pro does not claim exhaustive vulnerability detection or formal compliance. Native arm64 and the genuine production paid-buyer journey remain unverified; review the current commercial listing for fit and terms.
 
 Community stays useful on its own. If the additional workflow fits your needs, inspect [the Pro listing](https://whop.com/hardend/hardend-pro/) before deciding. Purchase support is through Whop; do not post activation information in Community issues.

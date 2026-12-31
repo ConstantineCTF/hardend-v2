@@ -59,7 +59,7 @@ flowchart LR
 
 ## Community and Pro
 
-Community remains free under MIT. HTML and JSON are **already Community features**. [HARDEND Pro](https://whop.com/hardend/hardend-pro/) offers its documented profiles, interactive reporting workflow, built-in completed-scan comparison and official signed delivery/activation. It is a one-time commercial product with its own stated compatibility limits. [Compare the editions](docs/EDITIONS.md); no Community feature is removed and inherited MIT rights are preserved.
+Community remains free under MIT. HTML and JSON are **already Community features**. [HARDEND Pro](https://whop.com/hardend/hardend-pro/?utm_source=github&utm_medium=repository&utm_campaign=hardend-2.0.0&source=community-readme) offers its documented profiles, interactive reporting workflow, built-in completed-scan comparison and official signed delivery/activation. It is a one-time commercial product with its own stated compatibility limits. [Compare the editions](docs/EDITIONS.md) or inspect the [product website and sanitized examples](https://constantinectf.github.io/hardend-v2/); no Community feature is removed and inherited MIT rights are preserved.
 
 ## Support and license
 
