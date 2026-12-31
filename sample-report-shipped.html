@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-KMRLC9Axc1WbYRLz1G6w98I5Je/JYKFggRhdzZAW2p4='; base-uri 'none'; form-action 'none'">
+  <title>HARDEND Pro audit · sanitized-demo</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.55 system-ui, sans-serif; color: #dce5ee; background: #10151b; }
+    main { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2, strong { color: #f1f5fa; }
+    h1 { font-size: clamp(1.75rem, 5vw, 3rem); margin: 0 0 0.5rem; letter-spacing: -.035em; }
+    h2 { font-size: 1.25rem; }
+    .system { color: #aebdcb; overflow-wrap: anywhere; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .65rem; }
+    .metrics div, details { background: #18212a; border: 1px solid #374755; border-radius: .4rem; padding: .8rem 1rem; }
+    dt { color: #aebdcb; }
+    dd { margin: .1rem 0 0; overflow-wrap: anywhere; }
+    .metrics dd { font: 1.35rem ui-monospace, monospace; }
+    details { margin: .55rem 0; }
+    summary { cursor: pointer; }
+    summary span { color: #a8d5ee; font: .82rem ui-monospace, monospace; margin-right: .6rem; }
+    .status-FAIL, .severity-CRITICAL, .severity-HIGH { color: #ffaaa5; }
+    .status-WARN { color: #f1ca84; }
+    details dt { margin-top: .5rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+    [hidden] { display: none !important; }
+    .filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+    .filters label { display: grid; gap: .2rem; }
+    .filters input, .filters select { font: inherit; border: 1px solid #647787; border-radius: .3rem; padding: .35rem .55rem; background: #18212a; color: inherit; }
+    .filters .search { flex: 1 1 15rem; }
+    #filter-count { color: #aebdcb; }
+  </style>
+</head>
+<body>
+<main><p class="system"><strong>SANITIZED DEMONSTRATION</strong> · Actual disposable Debian VM evidence · Inert fixture policy · Development-trust audit build · Not production purchase acceptance</p>
+  <h1>HARDEND Pro audit</h1>
+  <p class="system"><strong>sanitized-demo</strong> · linux · redacted demo kernel · 393ms</p>
+  <p class="system">Profile <strong>server</strong></p>
+  <h2>Assessment summary</h2>
+  <dl class="metrics">
+    <div><dt>Evaluated rules</dt><dd>15 / 15</dd></div>
+    <div><dt>Evaluated pass rate</dt><dd>86.7%</dd></div>
+    <div><dt>Passed</dt><dd>13</dd></div>
+    <div><dt>Failed</dt><dd>2</dd></div>
+    <div><dt>Warnings</dt><dd>0</dd></div>
+    <div><dt>Skipped</dt><dd>0</dd></div>
+    <div><dt>Errors</dt><dd>0</dd></div>
+    <div><dt>Critical</dt><dd>0</dd></div>
+    <div><dt>High</dt><dd>1</dd></div>
+    <div><dt>Medium</dt><dd>1</dd></div>
+    <div><dt>Low</dt><dd>0</dd></div>
+  </dl>
+  
+  <h2>Module coverage</h2>
+  <ul>
+    
+    <li>filesystem &#183; Completed</li>
+    
+    <li>kernel &#183; Completed</li>
+    
+    <li>services &#183; Completed</li>
+    
+    <li>ssh &#183; Completed</li>
+    
+  </ul>
+  
+  <h2>Findings</h2>
+  
+  <div id="filters" class="filters" hidden>
+    <label class="search">Search evidence<input id="search" type="search" autocomplete="off"></label>
+    <label>Status<select id="status">
+      <option value="">All statuses</option>
+      <option>FAIL</option><option>WARN</option><option>PASS</option><option>SKIP</option><option>ERROR</option><option>INFO</option>
+    </select></label>
+    <label>Severity<select id="severity">
+      <option value="">All severities</option>
+      <option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>INFO</option>
+    </select></label>
+  </div>
+  <p id="filter-count" role="status" hidden></p>
+  
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>/etc/group permissions</strong></summary>
+    <p>Inspect the file type and mode without opening its contents.</p>
+    <dl>
+      <dt>Rule</dt><dd>FS_PERM_GROUP</dd>
+      <dt>Category</dt><dd>Filesystem</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>/etc/group</dd>
+      <dt>Evidence source</dt><dd>filesystem metadata (lstat)</dd>
+      <dt>Observed</dt><dd><pre>-rw-r--r--</pre></dd>
+      <dt>Expected</dt><dd><pre>Regular file without group or other write permissions</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>/etc/passwd permissions</strong></summary>
+    <p>Inspect the file type and mode without opening its contents.</p>
+    <dl>
+      <dt>Rule</dt><dd>FS_PERM_PASSWD</dd>
+      <dt>Category</dt><dd>Filesystem</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>/etc/passwd</dd>
+      <dt>Evidence source</dt><dd>filesystem metadata (lstat)</dd>
+      <dt>Observed</dt><dd><pre>-rw-r--r--</pre></dd>
+      <dt>Expected</dt><dd><pre>Regular file without group or other write permissions</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>/etc/shadow permissions</strong></summary>
+    <p>Inspect the file type and mode without opening its contents.</p>
+    <dl>
+      <dt>Rule</dt><dd>FS_PERM_SHADOW</dd>
+      <dt>Category</dt><dd>Filesystem</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>/etc/shadow</dd>
+      <dt>Evidence source</dt><dd>filesystem metadata (lstat)</dd>
+      <dt>Observed</dt><dd><pre>-rw-r-----</pre></dd>
+      <dt>Expected</dt><dd><pre>Regular file without group write or execute permissions or any access for others</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>/tmp permissions</strong></summary>
+    <p>Inspect the file type and mode without opening its contents.</p>
+    <dl>
+      <dt>Rule</dt><dd>FS_PERM_TMP</dd>
+      <dt>Category</dt><dd>Filesystem</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>/tmp</dd>
+      <dt>Evidence source</dt><dd>filesystem metadata (lstat)</dd>
+      <dt>Observed</dt><dd><pre>dtrwxrwxrwx</pre></dd>
+      <dt>Expected</dt><dd><pre>World-writable directories have the sticky bit set</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>/var/tmp permissions</strong></summary>
+    <p>Inspect the file type and mode without opening its contents.</p>
+    <dl>
+      <dt>Rule</dt><dd>FS_PERM_VAR_TMP</dd>
+      <dt>Category</dt><dd>Filesystem</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>/var/tmp</dd>
+      <dt>Evidence source</dt><dd>filesystem metadata (lstat)</dd>
+      <dt>Observed</dt><dd><pre>dtrwxrwxrwx</pre></dd>
+      <dt>Expected</dt><dd><pre>World-writable directories have the sticky bit set</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>kernel.randomize_va_space</strong></summary>
+    <p>Full address-space randomization raises the difficulty of memory-corruption attacks.</p>
+    <dl>
+      <dt>Rule</dt><dd>KERNEL_KERNEL_RANDOMIZE_VA_SPACE</dd>
+      <dt>Category</dt><dd>Kernel</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>kernel.randomize_va_space</dd>
+      <dt>Evidence source</dt><dd>/proc/sys/kernel/randomize_va_space</dd>
+      <dt>Observed</dt><dd><pre>2</pre></dd>
+      <dt>Expected</dt><dd><pre>2</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>PasswordAuthentication</strong></summary>
+    <p>Disable the OpenSSH password authentication method where an alternate administrative login is available.</p>
+    <dl>
+      <dt>Rule</dt><dd>SSH_PASSWORDAUTHENTICATION</dd>
+      <dt>Category</dt><dd>SSH</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>PasswordAuthentication</dd>
+      <dt>Evidence source</dt><dd>sshd -T (global on-disk configuration)</dd>
+      <dt>Observed</dt><dd><pre>no</pre></dd>
+      <dt>Expected</dt><dd><pre>no</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>PermitEmptyPasswords</strong></summary>
+    <p>Disallow accounts without a password from authenticating by password.</p>
+    <dl>
+      <dt>Rule</dt><dd>SSH_PERMITEMPTYPASSWORDS</dd>
+      <dt>Category</dt><dd>SSH</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>PermitEmptyPasswords</dd>
+      <dt>Evidence source</dt><dd>sshd -T (global on-disk configuration)</dd>
+      <dt>Observed</dt><dd><pre>no</pre></dd>
+      <dt>Expected</dt><dd><pre>no</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="FAIL" data-severity="HIGH">
+    <summary><span class="status-FAIL">FAIL</span><span class="severity-HIGH">HIGH</span><strong>PermitRootLogin</strong></summary>
+    <p>Use a named administrative account instead of direct SSH login as root.</p>
+    <dl>
+      <dt>Rule</dt><dd>SSH_PERMITROOTLOGIN</dd>
+      <dt>Category</dt><dd>SSH</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>PermitRootLogin</dd>
+      <dt>Evidence source</dt><dd>sshd -T (global on-disk configuration)</dd>
+      <dt>Observed</dt><dd><pre>without-password</pre></dd>
+      <dt>Expected</dt><dd><pre>no</pre></dd>
+      <dt>Remediation</dt><dd>Review SSH access requirements before changing this setting. Validate the effective configuration and keep an existing administrative session open when testing a change.</dd>
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="HIGH">
+    <summary><span class="status-PASS">PASS</span><span class="severity-HIGH">HIGH</span><strong>hardend-demo-legacy.service</strong></summary>
+    <p>Inert fixture unit prohibited by the demonstration policy</p>
+    <dl>
+      <dt>Rule</dt><dd>SVC_HARDEND-DEMO-LEGACY.SERVICE</dd>
+      <dt>Category</dt><dd>Services</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>hardend-demo-legacy.service</dd>
+      <dt>Evidence source</dt><dd>local systemd unit properties</dd>
+      <dt>Observed</dt><dd><pre>LoadState=loaded, ActiveState=inactive, UnitFileState=static</pre></dd>
+      <dt>Expected</dt><dd><pre>Inactive and without an enabled install state</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="MEDIUM">
+    <summary><span class="status-PASS">PASS</span><span class="severity-MEDIUM">MEDIUM</span><strong>fs.protected_hardlinks</strong></summary>
+    <p>Restrict hardlink creation to files the caller owns or can access as required by the kernel policy.</p>
+    <dl>
+      <dt>Rule</dt><dd>KERNEL_FS_PROTECTED_HARDLINKS</dd>
+      <dt>Category</dt><dd>Kernel</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>fs.protected_hardlinks</dd>
+      <dt>Evidence source</dt><dd>/proc/sys/fs/protected_hardlinks</dd>
+      <dt>Observed</dt><dd><pre>1</pre></dd>
+      <dt>Expected</dt><dd><pre>1</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="MEDIUM">
+    <summary><span class="status-PASS">PASS</span><span class="severity-MEDIUM">MEDIUM</span><strong>fs.suid_dumpable</strong></summary>
+    <p>Suppress core dumps of privileged programs under this policy.</p>
+    <dl>
+      <dt>Rule</dt><dd>KERNEL_FS_SUID_DUMPABLE</dd>
+      <dt>Category</dt><dd>Kernel</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>fs.suid_dumpable</dd>
+      <dt>Evidence source</dt><dd>/proc/sys/fs/suid_dumpable</dd>
+      <dt>Observed</dt><dd><pre>0</pre></dd>
+      <dt>Expected</dt><dd><pre>0</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="FAIL" data-severity="MEDIUM">
+    <summary><span class="status-FAIL">FAIL</span><span class="severity-MEDIUM">MEDIUM</span><strong>kernel.kptr_restrict</strong></summary>
+    <p>Limit exposure of kernel pointer addresses.</p>
+    <dl>
+      <dt>Rule</dt><dd>KERNEL_KERNEL_KPTR_RESTRICT</dd>
+      <dt>Category</dt><dd>Kernel</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>kernel.kptr_restrict</dd>
+      <dt>Evidence source</dt><dd>/proc/sys/kernel/kptr_restrict</dd>
+      <dt>Observed</dt><dd><pre>0</pre></dd>
+      <dt>Expected</dt><dd><pre>2</pre></dd>
+      <dt>Remediation</dt><dd>Review whether kernel.kptr_restrict=2 fits this system&#39;s role and workloads before changing its persistent sysctl policy.</dd>
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="MEDIUM">
+    <summary><span class="status-PASS">PASS</span><span class="severity-MEDIUM">MEDIUM</span><strong>HostbasedAuthentication</strong></summary>
+    <p>Avoid relying on remote host identities for SSH user authentication unless required by policy.</p>
+    <dl>
+      <dt>Rule</dt><dd>SSH_HOSTBASEDAUTHENTICATION</dd>
+      <dt>Category</dt><dd>SSH</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>HostbasedAuthentication</dd>
+      <dt>Evidence source</dt><dd>sshd -T (global on-disk configuration)</dd>
+      <dt>Observed</dt><dd><pre>no</pre></dd>
+      <dt>Expected</dt><dd><pre>no</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="PASS" data-severity="LOW">
+    <summary><span class="status-PASS">PASS</span><span class="severity-LOW">LOW</span><strong>kernel.dmesg_restrict</strong></summary>
+    <p>Restrict access to the kernel log.</p>
+    <dl>
+      <dt>Rule</dt><dd>KERNEL_KERNEL_DMESG_RESTRICT</dd>
+      <dt>Category</dt><dd>Kernel</dd>
+      <dt>Applicability</dt><dd>applicable</dd>
+      <dt>Setting</dt><dd>kernel.dmesg_restrict</dd>
+      <dt>Evidence source</dt><dd>/proc/sys/kernel/dmesg_restrict</dd>
+      <dt>Observed</dt><dd><pre>1</pre></dd>
+      <dt>Expected</dt><dd><pre>1</pre></dd>
+      
+    </dl>
+  </details>
+  
+  <details data-status="INFO" data-severity="INFO">
+    <summary><span class="status-INFO">INFO</span><span class="severity-INFO">INFO</span><strong>SSH connection coverage</strong></summary>
+    <p>Results cover global policy and configured connection contexts. Other connections and daemon startup arguments remain unassessed.</p>
+    <dl>
+      <dt>Rule</dt><dd>SSH_CONNECTION_MATCH_COVERAGE</dd>
+      <dt>Category</dt><dd>SSH</dd>
+      <dt>Applicability</dt><dd>informational</dd>
+      
+      
+      <dt>Observed</dt><dd><pre>0 connection context(s) requested</pre></dd>
+      <dt>Expected</dt><dd><pre></pre></dd>
+      
+    </dl>
+  </details>
+  
+</main>
+<script>(() => {
+  const search = document.querySelector("#search");
+  const status = document.querySelector("#status");
+  const severity = document.querySelector("#severity");
+  const count = document.querySelector("#filter-count");
+  const entries = Array.from(document.querySelectorAll("details[data-status]"), (element) => ({
+    element,
+    text: element.textContent.toLowerCase(),
+  }));
+
+  function update() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+    for (const { element, text } of entries) {
+      const matchesSearch = text.includes(query);
+      const matchesStatus = !status.value || element.dataset.status === status.value;
+      const matchesSeverity = !severity.value || element.dataset.severity === severity.value;
+      element.hidden = !(matchesSearch && matchesStatus && matchesSeverity);
+      if (!element.hidden) visible++;
+    }
+    count.textContent = visible + " of " + entries.length + " findings";
+  }
+
+  search.addEventListener("input", update);
+  status.addEventListener("change", update);
+  severity.addEventListener("change", update);
+  document.querySelector("#filters").hidden = false;
+  count.hidden = false;
+  update();
+})();
+</script>
+</body>
+</html>
