@@ -27,7 +27,7 @@ There is currently no maintained GitHub binary release returned by the repositor
 
 ## What the results mean
 
-Findings include a rule ID, status, severity, observed/expected values and manual remediation guidance. PASS describes that rule under the observed configuration; SKIP and INFO are not evidence that a system is secure. Severity summaries should count failed/warning findings, not successful or skipped checks. The free safety corrections in this branch fix that summary behavior and protect HTML/output files.
+Findings include a rule ID, status, severity, observed/expected values and manual remediation guidance. PASS describes that rule under the observed configuration; SKIP and INFO are not evidence that a system is secure. Severity summaries should count failed/warning findings, not successful or skipped checks. The free safety corrections fix that summary behavior and protect HTML/output files.
 
 The evaluated score helper is an unweighted pass percentage of PASS/FAIL/WARN checks. An unassessed result is UNKNOWN. Neither a score nor the report's issue level measures exploitability or guarantees security. Community's legacy runner still has incomplete module/coverage semantics; review [scope and limitations](docs/COMPATIBILITY.md).
 
@@ -46,7 +46,7 @@ These limitations are documented rather than converted into paid-only security f
 
 ![Actual sanitized Community JSON export](docs/images/community-json.jpg)
 
-The review includes an authentic CLI capture and a sanitized offline sample from a disposable Linux demonstration. Captures identify their edition/build and fixture provenance; illustrative marketing graphics are not application screenshots. See [examples and provenance](docs/EXAMPLES.md).
+The examples include an authentic CLI capture and a sanitized offline sample from a disposable Linux demonstration. Captures identify their edition/build and fixture provenance; illustrative marketing graphics are not application screenshots. See [examples and provenance](docs/EXAMPLES.md).
 
 ```mermaid
 flowchart LR
