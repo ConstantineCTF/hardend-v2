@@ -16,7 +16,7 @@ import (
 const (
 	appName    = "hardend"
 	appVersion = "2.0.0" // Updated version
-	appDesc    = "A professional Linux security hardening assessment framework."
+	appDesc    = "Read-only Linux configuration auditing with local reports."
 )
 
 // Options holds the command-line flags
@@ -121,7 +121,7 @@ func parseArgs() *Options {
 		fmt.Fprintf(os.Stderr, "Options:\n")
 		flag.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nAvailable Scan Modules:\n")
-		fmt.Fprintf(os.Stderr, "  kernel, services, ssh, filesystem, network, users, perms, suid, packages, logs, firewall, selinux, cron, boot, all\n")
+		fmt.Fprintf(os.Stderr, "  kernel, services, ssh, filesystem, all\n")
 	}
 
 	flag.Parse()

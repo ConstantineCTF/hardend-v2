@@ -1,0 +1,240 @@
+{
+  "hardend_version": "2.0.0",
+  "report_type": "SecurityAssessment",
+  "system_info": {
+    "hostname": "sanitized-demo",
+    "os": "linux",
+    "kernel": "redacted demo kernel",
+    "architecture": "amd64",
+    "uptime": "redacted",
+    "load_average": "redacted",
+    "cpu_cores": 0,
+    "memory_info": "redacted"
+  },
+  "scan_metadata": {
+    "start_time": "2026-12-30T23:00:33Z",
+    "end_time": "2026-12-30T23:00:33Z",
+    "duration": "234ms"
+  },
+  "assessment_summary": {
+    "total_checks": 13,
+    "passed_checks": 0,
+    "failed_checks": 7,
+    "warning_checks": 0,
+    "skipped_checks": 0,
+    "critical_issues": 0,
+    "high_issues": 1,
+    "medium_issues": 6,
+    "low_issues": 0
+  },
+  "findings": [
+    {
+      "id": "KERNEL_NET_IPV4_IP_FORWARD",
+      "title": "Kernel parameter net.ipv4.ip_forward compliant",
+      "description": "IP forwarding allows the host to act as a router. Disable unless required.",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "0",
+      "actual": "0",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.ip_forward=0'.\nTo make persistent: Add 'net.ipv4.ip_forward = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.1.1"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40620447Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_ALL_SEND_REDIRECTS",
+      "title": "Kernel parameter net.ipv4.conf.all.send_redirects non-compliant",
+      "description": "Sending ICMP redirects can be abused for network attacks. Should be disabled.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "0",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.all.send_redirects=0'.\nTo make persistent: Add 'net.ipv4.conf.all.send_redirects = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.1.2"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40757215Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_DEFAULT_SEND_REDIRECTS",
+      "title": "Kernel parameter net.ipv4.conf.default.send_redirects non-compliant",
+      "description": "Default setting for sending ICMP redirects should be disabled.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "0",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.default.send_redirects=0'.\nTo make persistent: Add 'net.ipv4.conf.default.send_redirects = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.1.2"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40822286Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_ALL_ACCEPT_SOURCE_ROUTE",
+      "title": "Kernel parameter net.ipv4.conf.all.accept_source_route compliant",
+      "description": "Accepting source-routed packets is a security risk and should be disabled.",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "0",
+      "actual": "0",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.all.accept_source_route=0'.\nTo make persistent: Add 'net.ipv4.conf.all.accept_source_route = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.1"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40844798Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_DEFAULT_ACCEPT_SOURCE_ROUTE",
+      "title": "Kernel parameter net.ipv4.conf.default.accept_source_route non-compliant",
+      "description": "Default setting for accepting source-routed packets should be disabled.",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "expected": "0",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.default.accept_source_route=0'.\nTo make persistent: Add 'net.ipv4.conf.default.accept_source_route = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.1"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40865114Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_ALL_ACCEPT_REDIRECTS",
+      "title": "Kernel parameter net.ipv4.conf.all.accept_redirects non-compliant",
+      "description": "Accepting ICMP redirects can lead to MitM attacks. Should be disabled on non-routers.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "0",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.all.accept_redirects=0'.\nTo make persistent: Add 'net.ipv4.conf.all.accept_redirects = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.3"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40892022Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_DEFAULT_ACCEPT_REDIRECTS",
+      "title": "Kernel parameter net.ipv4.conf.default.accept_redirects non-compliant",
+      "description": "Default setting for accepting ICMP redirects should be disabled.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "0",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.default.accept_redirects=0'.\nTo make persistent: Add 'net.ipv4.conf.default.accept_redirects = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.3"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40942205Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_NET_IPV4_CONF_ALL_LOG_MARTIANS",
+      "title": "Kernel parameter net.ipv4.conf.all.log_martians non-compliant",
+      "description": "Logging packets with impossible source addresses (martians) helps detect spoofing.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "1",
+      "actual": "0",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.conf.all.log_martians=1'.\nTo make persistent: Add 'net.ipv4.conf.all.log_martians = 1' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.4"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.40959026Z",
+      "exploitable": false
+    },
+    {
+      "id": "KERNEL_NET_IPV4_TCP_SYNCOOKIES",
+      "title": "Kernel parameter net.ipv4.tcp_syncookies compliant",
+      "description": "TCP SYN cookies help protect against SYN flood DoS attacks.",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "1",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w net.ipv4.tcp_syncookies=1'.\nTo make persistent: Add 'net.ipv4.tcp_syncookies = 1' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 3.2.8"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.41055314Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_KERNEL_RANDOMIZE_VA_SPACE",
+      "title": "Kernel parameter kernel.randomize_va_space compliant",
+      "description": "Address Space Layout Randomization (ASLR) makes buffer overflow exploits harder. Should be set to 2 (full randomization).",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "2",
+      "actual": "2",
+      "remediation": "To apply immediately: 'sudo sysctl -w kernel.randomize_va_space=2'.\nTo make persistent: Add 'kernel.randomize_va_space = 2' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 1.5.3"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.41375772Z",
+      "exploitable": true
+    },
+    {
+      "id": "KERNEL_KERNEL_DMESG_RESTRICT",
+      "title": "Kernel parameter kernel.dmesg_restrict compliant",
+      "description": "Restricting non-root access to kernel logs (dmesg) prevents information leakage.",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "1",
+      "actual": "1",
+      "remediation": "To apply immediately: 'sudo sysctl -w kernel.dmesg_restrict=1'.\nTo make persistent: Add 'kernel.dmesg_restrict = 1' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 1.5.1"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.41437157Z",
+      "exploitable": false
+    },
+    {
+      "id": "KERNEL_KERNEL_KPTR_RESTRICT",
+      "title": "Kernel parameter kernel.kptr_restrict non-compliant",
+      "description": "Restricting exposure of kernel pointer addresses via /proc prevents information leakage useful for exploits.",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "expected": "2",
+      "actual": "0",
+      "remediation": "To apply immediately: 'sudo sysctl -w kernel.kptr_restrict=2'.\nTo make persistent: Add 'kernel.kptr_restrict = 2' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "Kernel Hardening Best Practice"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.41452349Z",
+      "exploitable": false
+    },
+    {
+      "id": "KERNEL_FS_SUID_DUMPABLE",
+      "title": "Kernel parameter fs.suid_dumpable compliant",
+      "description": "Prevent core dumps of SUID/SGID processes to avoid leaking sensitive memory contents.",
+      "severity": "INFO",
+      "status": "INFO",
+      "expected": "0",
+      "actual": "0",
+      "remediation": "To apply immediately: 'sudo sysctl -w fs.suid_dumpable=0'.\nTo make persistent: Add 'fs.suid_dumpable = 0' to '/etc/sysctl.conf' or a file in '/etc/sysctl.d/' and run 'sudo sysctl -p'.",
+      "references": [
+        "CIS 1.5.4"
+      ],
+      "category": "Kernel Parameters",
+      "timestamp": "2026-12-30T23:00:33.41464701Z",
+      "exploitable": false
+    }
+  ]
+}

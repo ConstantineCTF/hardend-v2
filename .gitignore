@@ -50,6 +50,7 @@ docker-compose.override.yml
 *.png
 *.jpg
 *.svg
+!docs/images/community-json.jpg
 
 # Ignore install artifacts
 install.sh~

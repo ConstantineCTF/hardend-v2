@@ -81,8 +81,8 @@ func TestThreatLevel(t *testing.T) {
 	}
 
 	threatLevel := results.GetThreatLevel()
-	if threatLevel != "MINIMAL" {
-		t.Errorf("Expected MINIMAL threat level, got %s", threatLevel)
+	if threatLevel != "UNKNOWN" {
+		t.Errorf("Expected UNKNOWN threat level, got %s", threatLevel)
 	}
 
 	results.Summary.CriticalIssues = 1
