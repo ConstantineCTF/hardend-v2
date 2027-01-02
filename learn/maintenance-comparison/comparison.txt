@@ -1,0 +1,8 @@
+HARDEND Pro drift  comparison-fixture.invalid  standard profile
+2027-01-02T16:00:01Z to 2027-01-02T16:05:01Z
+
+CHANGE         RULE                BEFORE              AFTER                          FIELDS
+changed        demo.changed        FAIL/HIGH 0644      FAIL/HIGH 0660                 actual
+coverage_lost  demo.coverage-lost  FAIL/HIGH inactive  SKIP/HIGH manager unavailable
+new            demo.new            PASS/HIGH 1         FAIL/HIGH 0                    status, actual
+resolved       demo.resolved       FAIL/HIGH yes       PASS/HIGH no                   status, actual

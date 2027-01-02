@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "hardend_version": "2.0.0-demo",
+  "report_type": "SecurityAssessment",
+  "profile": "standard",
+  "policy_fingerprint": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "system_info": {
+    "hostname": "comparison-fixture.invalid",
+    "os": "linux",
+    "architecture": "amd64"
+  },
+  "scan_metadata": {
+    "start_time": "2027-01-02T16:05:00Z",
+    "end_time": "2027-01-02T16:05:01Z",
+    "duration": "1s"
+  },
+  "assessment_summary": {
+    "total_checks": 4,
+    "passed_checks": 1,
+    "failed_checks": 2,
+    "warning_checks": 0,
+    "skipped_checks": 1,
+    "error_checks": 0,
+    "info_findings": 0,
+    "evaluated_checks": 3
+  },
+  "evaluated_pass_rate": 33.333333333333336,
+  "modules": [
+    {
+      "name": "filesystem",
+      "complete": true
+    },
+    {
+      "name": "kernel",
+      "complete": true
+    },
+    {
+      "name": "services",
+      "complete": true
+    },
+    {
+      "name": "ssh",
+      "complete": true
+    }
+  ],
+  "findings": [
+    {
+      "id": "demo.new",
+      "title": "Kernel log access",
+      "description": "Deliberately synthetic assessment fixture; not a host observation.",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "expected": "1",
+      "actual": "0",
+      "category": "kernel",
+      "setting": "demo.new",
+      "evidence_source": "synthetic fixture",
+      "applicability": "applicable",
+      "timestamp": "2027-01-02T16:00:00Z",
+      "remediation": "Review applicability before planning any separate manual change.",
+      "exploitable": false
+    },
+    {
+      "id": "demo.resolved",
+      "title": "SSH password method",
+      "description": "Deliberately synthetic assessment fixture; not a host observation.",
+      "severity": "HIGH",
+      "status": "PASS",
+      "expected": "no",
+      "actual": "no",
+      "category": "ssh",
+      "setting": "demo.resolved",
+      "evidence_source": "synthetic fixture",
+      "applicability": "applicable",
+      "timestamp": "2027-01-02T16:00:00Z",
+      "remediation": "Review applicability before planning any separate manual change.",
+      "exploitable": false
+    },
+    {
+      "id": "demo.changed",
+      "title": "Fixture file mode",
+      "description": "Deliberately synthetic assessment fixture; not a host observation.",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "expected": "0600",
+      "actual": "0660",
+      "category": "filesystem",
+      "setting": "demo.changed",
+      "evidence_source": "synthetic fixture",
+      "applicability": "applicable",
+      "timestamp": "2027-01-02T16:00:00Z",
+      "remediation": "Review applicability before planning any separate manual change.",
+      "exploitable": false
+    },
+    {
+      "id": "demo.coverage-lost",
+      "title": "Fixture service assessment",
+      "description": "Deliberately synthetic assessment fixture; not a host observation.",
+      "severity": "HIGH",
+      "status": "SKIP",
+      "expected": "active",
+      "actual": "manager unavailable",
+      "category": "services",
+      "setting": "demo.coverage-lost",
+      "evidence_source": "synthetic fixture",
+      "applicability": "unknown",
+      "timestamp": "2027-01-02T16:00:00Z",
+      "remediation": "Review applicability before planning any separate manual change.",
+      "exploitable": false
+    }
+  ]
+}
