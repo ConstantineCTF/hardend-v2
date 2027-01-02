@@ -1,0 +1,5 @@
+SYNTHETIC CONFIGURATION / REAL OPENSSH PARSER OUTPUT
+main_file_passwordauthentication=no
+effective_global=yes
+effective_fixture_user=no
+effective_other_user=yes

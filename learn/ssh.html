@@ -1,1 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Read-only Linux configuration auditing, offline evidence and completed-scan comparison."><title>Review effective SSH settings</title><link rel="stylesheet" href="../preview.css"><link rel="canonical" href="https://constantinectf.github.io/hardend-v2/learn/ssh.html"><link rel="icon" type="image/png" href="/hardend-v2/assets/05-HARDEND-Pro-Logo.png"></head><body><main><header><a class="brand" href="/hardend-v2/"><img src="../assets/05-HARDEND-Pro-Logo.png" alt="HARDEND H mark">HARDEND Pro</a><nav><a href="/hardend-v2/#workflow">How it works</a><a href="/hardend-v2/#faq">Questions</a><a href="https://github.com/ConstantineCTF/hardend-v2" rel="noreferrer">Community</a></nav></header><h1>Review effective SSH settings</h1><p class="lead">OpenSSH Include order and Match context can change the value a connection receives. Review the observed context and evidence. Never apply a generic SSH recommendation to a remote production server without an authorized access-preservation plan.</p><p>No compliance or automatic-remediation claim is implied. See the official customer help for supported scope.</p><footer><div class="links"><a href="https://hardend-pro.duckdns.org/delivery/" rel="noreferrer">Official downloads</a><a href="https://hardend-pro.duckdns.org/delivery/help" rel="noreferrer">Installation, privacy and support</a><a href="https://github.com/ConstantineCTF/hardend-v2" rel="noreferrer">Community · MIT</a></div><p>HARDEND by ConstantineCTF. Use only on systems you own or are authorized to administer. Support and refunds follow the Whop purchase process and applicable consumer rights. No testimonials, purchase claims or compliance badges are invented.</p></footer></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Reproduce OpenSSH Include and Match evaluation in a disposable Linux lab. Inspect effective connection settings without starting or reloading SSH."><title>Check effective SSH configuration with Include and Match | HARDEND</title><link rel="stylesheet" href="../preview.css"><link rel="canonical" href="https://constantinectf.github.io/hardend-v2/learn/ssh.html"><link rel="icon" type="image/png" href="../assets/05-HARDEND-Pro-Logo.png"><meta property="og:type" content="article"><meta property="og:title" content="Check effective SSH configuration with Include and Match"><meta property="og:description" content="Reproduce OpenSSH Include and Match evaluation in a disposable Linux lab. Inspect effective connection settings without starting or reloading SSH."><meta property="og:url" content="https://constantinectf.github.io/hardend-v2/learn/ssh.html"></head><body><main><header><a class="brand" href="/hardend-v2/"><img src="../assets/05-HARDEND-Pro-Logo.png" alt="HARDEND H mark">HARDEND Pro</a><nav><a href="/hardend-v2/#learn">Learn</a><a href="/hardend-v2/#workflow">How it works</a><a href="/hardend-v2/#faq">Questions</a><a href="https://github.com/ConstantineCTF/hardend-v2" rel="noreferrer">Community</a></nav></header><article class="lesson"><p class="eyebrow">Linux configuration review · Reproduced January 2, 2027</p><h1>Check effective SSH configuration with Include and Match</h1><p>Finding <code>PasswordAuthentication no</code> in one file does not establish the effective value for every SSH connection. An earlier included value and a later conditional block can produce different answers. This small experiment makes that distinction visible without changing a running SSH service.</p>
+<p>This is a synthetic configuration evaluated by the real OpenSSH parser, not a scan of a customer machine. The recorded run used Debian 12 and OpenSSH 9.2 inside an authorized disposable container. Runtime networking was disabled, its root filesystem was read-only, all Linux capabilities were dropped, and only temporary scratch directories were writable. No daemon was started or reloaded. The experiment is not a whole-system audit, a login test or a compliance result.</p>
+<h2>Run the example in a disposable Linux lab</h2>
+<p>Prerequisites: OpenSSH server tools (<code>sshd</code> and <code>ssh-keygen</code>), a POSIX shell, <code>awk</code>, and the runtime directory required by that installation. On the recorded Debian container, <code>/run/sshd</code> was created in a temporary <code>/run</code> mount before running the script. Use a lab you own or administer; do not prepare runtime directories or experiment on a production SSH host for this article.</p>
+<p>The script writes only a newly created private temporary directory. Its throwaway host key is for parser validation, is never printed, and is deleted with the named fixture files on exit. No existing system configuration is read as the audit target or overwritten. Save the following as <code>ssh-effective-context.sh</code>, inspect it, then run <code>sh ssh-effective-context.sh</code> in the prepared lab.</p>
+<pre><code class="language-sh">#!/bin/sh
+# Run only in an authorized disposable Linux lab.
+# Exercises OpenSSH's parser; it does not start/reload sshd or audit the host.
+set -eu
+umask 077
+SSHD=${SSHD:-/usr/sbin/sshd}
+command -v ssh-keygen &gt;/dev/null
+test -x &quot;$SSHD&quot;
+fixture=$(mktemp -d)
+cleanup() {
+    rm -f -- &quot;$fixture/sshd_config&quot; &quot;$fixture/early.conf&quot; &quot;$fixture/hostkey&quot; &quot;$fixture/hostkey.pub&quot;
+    rmdir -- &quot;$fixture&quot;
+}
+trap cleanup EXIT HUP INT TERM
+ssh-keygen -q -t ed25519 -N '' -f &quot;$fixture/hostkey&quot;
+printf '%s\n' 'PasswordAuthentication yes' &gt; &quot;$fixture/early.conf&quot;
+cat &gt; &quot;$fixture/sshd_config&quot; &lt;&lt;EOF
+Include $fixture/early.conf
+PasswordAuthentication no
+UsePAM no
+UseDNS no
+HostKey $fixture/hostkey
+Match User fixture
+    PasswordAuthentication no
+EOF
+global=$(&quot;$SSHD&quot; -T -f &quot;$fixture/sshd_config&quot; | awk '$1 == &quot;passwordauthentication&quot; { print $2 }')
+matched=$(&quot;$SSHD&quot; -T -f &quot;$fixture/sshd_config&quot; -C user=fixture,host=fixture.invalid,addr=192.0.2.10 | awk '$1 == &quot;passwordauthentication&quot; { print $2 }')
+other=$(&quot;$SSHD&quot; -T -f &quot;$fixture/sshd_config&quot; -C user=other,host=fixture.invalid,addr=192.0.2.10 | awk '$1 == &quot;passwordauthentication&quot; { print $2 }')
+test &quot;$global&quot; = yes
+test &quot;$matched&quot; = no
+test &quot;$other&quot; = yes
+printf '%s\n' 'SYNTHETIC CONFIGURATION / REAL OPENSSH PARSER OUTPUT'
+printf 'main_file_passwordauthentication=no\neffective_global=%s\neffective_fixture_user=%s\neffective_other_user=%s\n' &quot;$global&quot; &quot;$matched&quot; &quot;$other&quot;
+</code></pre>
+<p>Recorded output:</p>
+<pre><code class="language-text">SYNTHETIC CONFIGURATION / REAL OPENSSH PARSER OUTPUT
+main_file_passwordauthentication=no
+effective_global=yes
+effective_fixture_user=no
+effective_other_user=yes
+</code></pre>
+<h2>Why the values differ</h2>
+<p>The main fixture includes <code>early.conf</code> before its own global password-authentication line. For this setting, OpenSSH uses the first applicable global value it obtains, so the included <code>yes</code> wins globally. The connection-specific evaluation for the fixture user applies its matching block and reports <code>no</code>. The other user's context reports <code>yes</code>.</p>
+<p>The exact same files therefore answer two different connection questions. A grep of the main file alone misses that distinction. The assertions fail rather than fabricate success if the installed evaluator returns different values.</p>
+<p>OpenSSH's <code>-T</code> mode checks and prints effective configuration, then exits. <code>-f</code> selects this scratch configuration. <code>-C</code> supplies connection criteria for Match evaluation. Consult the manuals installed with your actual version: online manuals can describe newer behavior. This experiment does not prove what a running daemon launched with different arguments currently uses, whether a login is recoverable, or what every other context will receive.</p>
+<p>For a real configuration review, retain the evaluator version, relevant context, observed setting and any error/permission limitation. Parser failure is an error, not evidence that a setting passed. Keep private account names, addresses, host keys and full configuration out of a public report.</p>
+<p>Before any real SSH change, use your normal reviewed change process and independent recovery route. Neither this example nor a successful parser check authorizes a service reload or proves that remote access will remain available.</p>
+<p>References: <a href="https://man.openbsd.org/sshd">sshd test and connection-context modes</a>, <a href="https://man.openbsd.org/sshd_config">sshd_config ordering and conditional configuration</a>. The recorded output is a real execution of the explicitly synthetic fixture, not invented output or evidence from a paid activation. This article was drafted with AI assistance; its lab execution and publication were reviewed and approved by the project owner. It contains no product, checkout, affiliate or backlink-building call to action.</p>
+<aside class="related"><h2>Keep the assessment context</h2><p><a href="coverage.html">Read coverage before the score</a> to distinguish evaluated results from skipped or failed assessments.</p><p><a href="ssh-effective-context.sh" download>Download the exact lab script</a> · <a href="ssh-effective-context.expected.txt">Inspect the recorded synthetic-fixture output</a></p></aside></article><footer><div class="links"><a href="https://hardend-pro.duckdns.org/delivery/" rel="noreferrer">Official downloads</a><a href="https://hardend-pro.duckdns.org/delivery/help" rel="noreferrer">Installation, privacy and support</a><a href="https://github.com/ConstantineCTF/hardend-v2" rel="noreferrer">Community · MIT</a></div><p>HARDEND by ConstantineCTF. Use only on systems you own or are authorized to administer. Support and refunds follow the Whop purchase process and applicable consumer rights. No testimonials, purchase claims or compliance badges are invented.</p></footer></main></body></html>
